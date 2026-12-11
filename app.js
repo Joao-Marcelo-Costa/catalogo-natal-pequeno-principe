@@ -25,10 +25,11 @@ function artwork(p) {
   return drawings[p.category];
 }
 function renderProducts() {
+  document.querySelector('#cake-gallery').hidden = category !== 'Todos' && category !== 'Bolos no pote';
   document.querySelector('[data-category="Todos"] span').textContent = products.length;
   const filtered = products.filter(p => category === 'Todos' || p.category === category);
   document.querySelector('#result-count').textContent = `${filtered.length} sobremesas`;
-  grid.innerHTML = filtered.map(p => `<article class="product-card"><div class="product-image ${p.tone}${p.image ? ' has-photo' : ''}">${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : `<svg viewBox="0 0 120 120" aria-hidden="true">${artwork(p)}</svg><span class="photo-note">Foto em breve</span>`}</div><div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.detail ? `<p class="product-detail">${p.detail}</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
+  grid.innerHTML = filtered.map(p => `<article class="product-card"><div class="product-image ${p.tone}${p.image ? ' has-photo' : ''}">${p.image ? `<button class="photo-open" data-gallery="${p.id}" aria-label="Ampliar foto de ${p.name}"><img src="${p.image}" alt="${p.name}" loading="lazy" style="object-position:${p.imagePosition || '50% 50%'}"><span>Ampliar foto</span></button>` : `<svg viewBox="0 0 120 120" aria-hidden="true">${artwork(p)}</svg>${p.category === 'Bolos no pote' ? '<button class="cake-gallery-link" data-gallery="bolos">Ver fotos dos bolos</button>' : '<span class="photo-note">Foto em breve</span>'}`}</div><div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.detail ? `<p class="product-detail">${p.detail}</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
 }
 function notify(message) {
   const toast = document.querySelector('#toast');
@@ -106,4 +107,59 @@ document.querySelector('#copy-selection').addEventListener('click', async () => 
   try { await navigator.clipboard.writeText(text); document.querySelector('#copy-selection').textContent = 'Lista copiada!'; setTimeout(() => { document.querySelector('#copy-selection').textContent = 'Copiar minha lista'; }, 2500); }
   catch { const field = document.querySelector('#copy-fallback'); field.hidden = false; field.value = text; field.focus(); field.select(); }
 });
+const photoDialog = document.querySelector('#photo-dialog');
+let galleryImages = [];
+let galleryIndex = 0;
+let galleryTitle = '';
+let galleryOpener;
+function renderPhoto() {
+  const photo = document.querySelector('#gallery-photo');
+  photo.src = galleryImages[galleryIndex];
+  photo.alt = `${galleryTitle} — foto ${galleryIndex + 1}`;
+  document.querySelector('#photo-title').textContent = galleryTitle;
+  document.querySelector('#photo-count').textContent = `${galleryIndex + 1} de ${galleryImages.length}`;
+  document.querySelector('#photo-navigation').hidden = galleryImages.length < 2;
+}
+function openGallery(images, title, index, opener) {
+  galleryImages = images;
+  galleryTitle = title;
+  galleryIndex = index;
+  galleryOpener = opener;
+  renderPhoto();
+  photoDialog.showModal();
+  document.body.style.overflow = 'hidden';
+}
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-gallery]');
+  if (!trigger) return;
+  if (trigger.dataset.gallery === 'bolos') {
+    openGallery(window.CAKE_PHOTOS, 'Bolos no pote — galeria geral', Number(trigger.dataset.photoIndex || 0), trigger);
+  } else {
+    const product = byId(trigger.dataset.gallery);
+    if (product?.image) openGallery([product.image], product.name, 0, trigger);
+  }
+});
+function stepPhoto(step) {
+  galleryIndex = (galleryIndex + step + galleryImages.length) % galleryImages.length;
+  renderPhoto();
+}
+document.querySelector('#photo-prev').addEventListener('click', () => stepPhoto(-1));
+document.querySelector('#photo-next').addEventListener('click', () => stepPhoto(1));
+document.querySelector('#close-photo').addEventListener('click', () => photoDialog.close());
+photoDialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+photoDialog.addEventListener('close', () => {
+  document.body.style.overflow = '';
+  if (galleryOpener?.isConnected) galleryOpener.focus({ preventScroll: true });
+});
+photoDialog.addEventListener('click', event => {
+  if (event.target !== photoDialog) return;
+  const r = photoDialog.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) photoDialog.close();
+});
+document.querySelector('#cake-photo-grid').innerHTML = window.CAKE_PHOTOS.map((src, index) => `<button class="cake-photo" data-gallery="bolos" data-photo-index="${index}" aria-label="Ampliar foto ${index + 1} dos bolos no pote"><img src="${src}" alt="Bolos no pote da Panificadora Pequeno Príncipe — foto ${index + 1}" loading="lazy" width="1200" height="1600"><span>Ampliar foto</span></button>`).join('');
 persist(); renderProducts();
