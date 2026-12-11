@@ -1,4 +1,4 @@
-// Quando as fotos chegarem, salve-as em dist/photos e preencha image com o caminho.
+// Quando as fotos chegarem, salve-as em photos/ e preencha image com o caminho.
 // Valores null são exibidos como "Preço sob consulta".
 window.PRODUCTS = [
   { id: 'torta-pistache', name: 'Torta de pistache', category: 'Tortas', price: 80, tone: 'pistachio', image: '' },
@@ -13,5 +13,12 @@ window.PRODUCTS = [
   { id: 'pave-chocotone', name: 'Pavê de chocotone', category: 'Pavês', price: 90, tone: 'passion', image: '' },
   { id: 'pudim', name: 'Pudim de leite condensado', detail: 'Pequeno', category: 'Outros doces', price: 30, tone: 'passion', image: '' },
   { id: 'guirlanda', name: 'Guirlanda de brownie', category: 'Outros doces', price: null, tone: 'chocolate', image: '' },
-  { id: 'piscininha', name: 'Piscininha', category: 'Outros doces', price: null, tone: 'berry', image: '' }
+  { id: 'piscininha', name: 'Piscininha', category: 'Outros doces', price: null, tone: 'berry', image: '' },
+  { id: 'chocotone-ninho', name: 'Chocotone trufado de Ninho', category: 'Chocotones', price: null, tone: 'passion', image: '' },
+  { id: 'chocotone-ninho-morango', name: 'Chocotone trufado de Ninho com morango', category: 'Chocotones', price: null, tone: 'berry', image: '' },
+  { id: 'chocotone-dois-amores', name: 'Chocotone trufado dois amores', category: 'Chocotones', price: null, tone: 'chocolate', image: '' },
+  { id: 'chocotone-brigadeiro', name: 'Chocotone trufado de brigadeiro', category: 'Chocotones', price: null, tone: 'chocolate', image: '' },
+  { id: 'chocotone-brigadeiro-morango', name: 'Chocotone trufado de brigadeiro com morango', category: 'Chocotones', price: null, tone: 'berry', image: '' },
+  { id: 'bolo-pote-grande', name: 'Bolo no pote grande', category: 'Bolos no pote', price: 110, tone: 'passion', image: '' },
+  { id: 'bolo-pote-pequeno', name: 'Bolo no pote pequeno', category: 'Bolos no pote', price: 35, tone: 'berry', image: '' }
 ];

@@ -13,6 +13,8 @@ let toastTimer;
 const grid = document.querySelector('#product-grid');
 const dialog = document.querySelector('#selection-dialog');
 const drawings = {
+  'Chocotones': '<path d="M30 53c-18-27 0-43 17-37 7-14 27-14 33 0 19-5 33 13 10 37M30 53h60l-5 43H35zM30 53q30 12 60 0M42 62l3 27m14-24v25m16-28-3 27"/><circle cx="43" cy="35" r="2"/><circle cx="62" cy="26" r="2"/><circle cx="77" cy="38" r="2"/>',
+  'Bolos no pote': '<path d="M28 35h64l-7 62H35zM28 35q32-14 64 0M28 35q32 14 64 0M31 53q29 12 58 0M33 71q27 12 54 0M35 89q25 12 50 0M45 27q-3-18 11-13 10 2 5 14M53 14l2-7"/>',
   'Tortas': '<path d="M18 70h84M25 65V45q35-18 70 0v20M25 45q35 18 70 0M25 55q35 18 70 0M48 37q-4-17 9-12 9 2 4 13M69 37q-3-17 9-12 8 2 4 13M55 25l-2-6m25 6 3-6M55 71v12l-15 7h40l-15-7V71"/>',
   'Mousses': '<path d="M28 44q0 38 32 38t32-38zM28 44q32 15 64 0M40 40q-12-12 7-15 2-14 16-9 12-2 12 10 17 4 8 14M60 82v12M45 95h30"/>',
   'Pavês': '<path d="M20 43h80l-8 42H28zM25 56q35 11 70 0M27 70q33 11 66 0M20 43q40 15 80 0-40-20-80 0zM35 36l50 11M43 32l49 11M51 30l47 10M31 40l46-10M37 44l49-11M47 47l46-9"/>',
@@ -23,6 +25,7 @@ function artwork(p) {
   return drawings[p.category];
 }
 function renderProducts() {
+  document.querySelector('[data-category="Todos"] span').textContent = products.length;
   const filtered = products.filter(p => category === 'Todos' || p.category === category);
   document.querySelector('#result-count').textContent = `${filtered.length} sobremesas`;
   grid.innerHTML = filtered.map(p => `<article class="product-card"><div class="product-image ${p.tone}${p.image ? ' has-photo' : ''}">${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy">` : `<svg viewBox="0 0 120 120" aria-hidden="true">${artwork(p)}</svg><span class="photo-note">Foto em breve</span>`}</div><div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.detail ? `<p class="product-detail">${p.detail}</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
