@@ -11,7 +11,7 @@ window.PRODUCTS = [
   { id: 'mousse-chocolate', name: 'Mousse de chocolate meio amargo', category: 'Mousses', price: null, tone: 'chocolate', image: 'photos/mousse-chocolate.webp', fit: 'contain' },
   { id: 'pave-ninho', name: 'Pavê de Ninho com Nutella', category: 'Pavês', price: 110, tone: 'chocolate', image: 'photos/pave-ninho.webp' },
   { id: 'pave-chocotone', name: 'Pavê de chocotone', category: 'Pavês', price: 90, tone: 'passion', image: 'photos/pave-chocotone.webp', fit: 'contain' },
-  { id: 'pudim', name: 'Pudim de leite condensado', detail: 'Pequeno', category: 'Outros doces', price: 30, tone: 'passion', image: 'photos/pudim-ilustrativa.webp', imagePosition: '50% 55%', source: { credit: 'Beatriz Haiana · Pexels', url: 'https://www.pexels.com/photo/brazilian-pudim-de-leite-on-rustic-wooden-table-34234278/' } },
+  { id: 'pudim', name: 'Pudim de leite condensado', detail: 'Pequeno', category: 'Outros doces', price: 30, tone: 'passion', image: 'photos/pudim.jpg', imagePosition: '50% 44%' },
   { id: 'guirlanda', name: 'Guirlanda de brownie', category: 'Outros doces', price: null, tone: 'chocolate', image: 'photos/guirlanda-brownie.jpg', imagePosition: '50% 75%' },
   { id: 'piscininha', name: 'Piscininha', category: 'Outros doces', price: null, tone: 'berry', image: 'photos/piscininha.jpg', imagePosition: '50% 65%' },
   { id: 'chocotone-ninho', name: 'Chocotone trufado de Ninho', category: 'Chocotones', price: null, tone: 'passion', image: 'photos/chocotone-ninho-ilustrativa.webp', imagePosition: '50% 64%', source: { credit: 'Alina Zahorulko · Pexels', url: 'https://www.pexels.com/nl-nl/foto/heerlijke-feestelijke-panettone-met-glazuur-en-noten-36910346/' } },
