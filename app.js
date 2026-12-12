@@ -24,12 +24,26 @@ function artwork(p) {
   if (p.id === 'guirlanda') return '<circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="17"/><path d="M57 29q-28-22-21 4 5 8 21-4zm6 0q28-22 21 4-5 8-21-4zM57 31l-9 19m15-19 10 19"/><circle cx="32" cy="63" r="3"/><circle cx="79" cy="80" r="3"/><circle cx="48" cy="87" r="3"/>';
   return drawings[p.category];
 }
+function renderProductImage(p) {
+  if (!p.image) {
+    return `<div class="product-image ${p.tone}">
+      <svg viewBox="0 0 120 120" aria-hidden="true">${artwork(p)}</svg>
+      <span class="photo-note">Foto em breve</span>
+    </div>`;
+  }
+  return `<div class="product-image has-photo ${p.tone}">
+    <button class="photo-open${p.fit === 'contain' ? ' full-product' : ''}" data-gallery="${p.id}" aria-label="Ampliar foto de ${p.name}">
+      <img src="${p.image}" alt="${p.name}" loading="lazy" style="object-position:${p.imagePosition || '50% 50%'}">
+      <span aria-hidden="true">Ampliar foto</span>
+    </button>
+  </div>`;
+}
 function renderProducts() {
   document.querySelector('#cake-gallery').hidden = category !== 'Todos' && category !== 'Bolos no pote';
   document.querySelector('[data-category="Todos"] span').textContent = products.length;
   const filtered = products.filter(p => category === 'Todos' || p.category === category);
   document.querySelector('#result-count').textContent = `${filtered.length} sobremesas`;
-  grid.innerHTML = filtered.map(p => `<article class="product-card"><div class="product-image ${p.tone}${p.image ? ' has-photo' : ''}">${p.image ? `<button class="photo-open" data-gallery="${p.id}" aria-label="Ampliar foto de ${p.name}"><img src="${p.image}" alt="${p.name}" loading="lazy" style="object-position:${p.imagePosition || '50% 50%'}"><span>Ampliar foto</span></button>` : `<svg viewBox="0 0 120 120" aria-hidden="true">${artwork(p)}</svg>${p.category === 'Bolos no pote' ? '<button class="cake-gallery-link" data-gallery="bolos">Ver fotos dos bolos</button>' : '<span class="photo-note">Foto em breve</span>'}`}</div><div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.detail ? `<p class="product-detail">${p.detail}</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
+  grid.innerHTML = filtered.map(p => `<article class="product-card">${renderProductImage(p)}<div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.detail ? `<p class="product-detail">${p.detail}</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
 }
 function notify(message) {
   const toast = document.querySelector('#toast');
