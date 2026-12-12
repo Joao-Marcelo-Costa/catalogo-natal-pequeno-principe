@@ -1,6 +1,6 @@
 # Catálogo de Natal — Panificadora Pequeno Príncipe
 
-Catálogo responsivo com 20 opções entre tortas, mousses, pavês, chocotones trufados, bolos no pote e outros doces, com filtros por categoria e uma seleção de produtos salva no navegador. Não processa pagamentos nem confirma encomendas.
+Catálogo responsivo com 22 opções entre tortas, mousses, pavês, chocotones e panetones trufados, bolos no pote e outros doces, com filtros por categoria e uma seleção de produtos salva no navegador. Não processa pagamentos nem confirma encomendas.
 
 ## Publicação
 
