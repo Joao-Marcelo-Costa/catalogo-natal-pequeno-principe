@@ -32,9 +32,9 @@ function renderProductImage(p) {
     </div>`;
   }
   return `<div class="product-image has-photo ${p.tone}">
-    <button class="photo-open${p.fit === 'contain' ? ' full-product' : ''}" data-gallery="${p.id}" aria-label="Ampliar foto de ${p.name}">
+    <button class="photo-open${p.fit === 'contain' ? ' full-product' : ''}" data-gallery="${p.id}" aria-label="Ampliar foto${p.source ? ' ilustrativa' : ''} de ${p.name}">
       <img src="${p.image}" alt="${p.name}" loading="lazy" style="object-position:${p.imagePosition || '50% 50%'}">
-      <span aria-hidden="true">Ampliar foto</span>
+      <span aria-hidden="true">${p.source ? 'Foto ilustrativa' : 'Ampliar foto'}</span>
     </button>
   </div>`;
 }
@@ -134,7 +134,21 @@ function renderPhoto() {
   document.querySelector('#photo-count').textContent = `${galleryIndex + 1} de ${galleryImages.length}`;
   document.querySelector('#photo-navigation').hidden = galleryImages.length < 2;
 }
-function openGallery(images, title, index, opener) {
+function openGallery(images, title, index, opener, product) {
+  const caption = document.querySelector('#photo-caption');
+  caption.hidden = !product?.source;
+  caption.replaceChildren();
+  if (product?.source) {
+    const credit = document.createElement('a');
+    credit.href = product.source.url;
+    credit.textContent = product.source.credit;
+    credit.target = '_blank';
+    credit.rel = 'noopener noreferrer';
+    const note = product.category === 'Chocotones'
+      ? 'Foto ilustrativa. O recheio deste sabor não aparece na imagem.'
+      : 'Foto ilustrativa. A apresentação pode variar.';
+    caption.append(note + ' ', credit);
+  }
   galleryImages = images;
   galleryTitle = title;
   galleryIndex = index;
@@ -150,7 +164,7 @@ document.addEventListener('click', event => {
     openGallery(window.CAKE_PHOTOS, 'Bolos no pote — galeria geral', Number(trigger.dataset.photoIndex || 0), trigger);
   } else {
     const product = byId(trigger.dataset.gallery);
-    if (product?.image) openGallery([product.image], product.name, 0, trigger);
+    if (product?.image) openGallery([product.image], product.name, 0, trigger, product);
   }
 });
 function stepPhoto(step) {
