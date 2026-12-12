@@ -24,6 +24,19 @@ function artwork(p) {
   if (p.id === 'guirlanda') return '<circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="17"/><path d="M57 29q-28-22-21 4 5 8 21-4zm6 0q28-22 21 4-5 8-21-4zM57 31l-9 19m15-19 10 19"/><circle cx="32" cy="63" r="3"/><circle cx="79" cy="80" r="3"/><circle cx="48" cy="87" r="3"/>';
   return drawings[p.category === 'Panetones' ? 'Chocotones' : p.category];
 }
+const photoIndices = new Map();
+const photosFor = product => [product.image, ...(product.additionalImages || [])];
+const photoIndex = product => photoIndices.get(product.id) || 0;
+function photoControls(product) {
+  const count = photosFor(product).length;
+  if (count < 2) return '';
+  const arrow = (step, label) => `
+    <button type="button" class="slide-arrow" data-step="${step}" aria-label="${label} de ${product.name}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>`;
+  return `${arrow(-1, 'Foto anterior')}${arrow(1, 'Próxima foto')}
+    <span class="slide-count" aria-live="polite" aria-atomic="true">${photoIndex(product) + 1} de ${count}</span>`;
+}
 function renderProductImage(p) {
   if (!p.image) {
     return `<div class="product-image ${p.tone}">
@@ -31,15 +44,16 @@ function renderProductImage(p) {
       <span class="photo-note">Foto em breve</span>
     </div>`;
   }
-  return `<div class="product-image has-photo ${p.tone}">
+  const controls = photoControls(p);
+  return `<div class="product-image has-photo ${p.tone}" ${controls ? 'data-carousel' : ''}>
     <button class="photo-open${p.fit === 'contain' ? ' full-product' : ''}" data-gallery="${p.id}" aria-label="Ampliar foto${p.source ? ' ilustrativa' : ''} de ${p.name}">
-      <img src="${p.image}" alt="${p.name}" loading="lazy" style="object-position:${p.imagePosition || '50% 50%'}">
+      <img src="${photosFor(p)[photoIndex(p)]}" alt="${p.name}" loading="lazy" style="object-position:${p.imagePosition || '50% 50%'}">
       <span aria-hidden="true">${p.source ? 'Foto ilustrativa' : 'Ampliar foto'}</span>
     </button>
+    ${controls}
   </div>`;
 }
 function renderProducts() {
-  document.querySelector('#cake-gallery').hidden = category !== 'Todos' && category !== 'Bolos no pote';
   document.querySelector('[data-category="Todos"] span').textContent = products.length;
   const filtered = products.filter(p => category === 'Todos' || p.category === category);
   document.querySelector('#result-count').textContent = filtered.length === 1 ? '1 sobremesa' : `${filtered.length} sobremesas`;
@@ -122,19 +136,18 @@ document.querySelector('#copy-selection').addEventListener('click', async () => 
   catch { const field = document.querySelector('#copy-fallback'); field.hidden = false; field.value = text; field.focus(); field.select(); }
 });
 const photoDialog = document.querySelector('#photo-dialog');
-let galleryImages = [];
-let galleryIndex = 0;
-let galleryTitle = '';
 let galleryOpener;
-function renderPhoto() {
-  const photo = document.querySelector('#gallery-photo');
-  photo.src = galleryImages[galleryIndex];
-  photo.alt = `${galleryTitle} — foto ${galleryIndex + 1}`;
-  document.querySelector('#photo-title').textContent = galleryTitle;
-  document.querySelector('#photo-count').textContent = `${galleryIndex + 1} de ${galleryImages.length}`;
-  document.querySelector('#photo-navigation').hidden = galleryImages.length < 2;
+const stage = photoDialog.querySelector('.photo-stage');
+function showPhoto(container, product) {
+  const photos = photosFor(product);
+  const index = photoIndex(product);
+  const photo = container.querySelector('img');
+  photo.src = photos[index];
+  photo.alt = photos.length > 1 ? `${product.name} — foto ${index + 1}` : product.name;
+  const count = container.querySelector('.slide-count');
+  if (count) count.textContent = `${index + 1} de ${photos.length}`;
 }
-function openGallery(images, title, index, opener, product) {
+function openGallery(product, opener) {
   const caption = document.querySelector('#photo-caption');
   caption.hidden = !product?.source;
   caption.replaceChildren();
@@ -149,37 +162,57 @@ function openGallery(images, title, index, opener, product) {
       : 'Foto ilustrativa. A apresentação pode variar.';
     caption.append(note + ' ', credit);
   }
-  galleryImages = images;
-  galleryTitle = title;
-  galleryIndex = index;
   galleryOpener = opener;
-  renderPhoto();
+  document.querySelector('#photo-title').textContent = product.name;
+  const navigation = document.querySelector('#photo-navigation');
+  navigation.innerHTML = photoControls(product);
+  navigation.hidden = !navigation.childElementCount;
+  stage.toggleAttribute('data-carousel', !navigation.hidden);
+  showPhoto(stage, product);
   photoDialog.showModal();
   document.body.style.overflow = 'hidden';
 }
-document.addEventListener('click', event => {
+grid.addEventListener('click', event => {
   const trigger = event.target.closest('[data-gallery]');
   if (!trigger) return;
-  if (trigger.dataset.gallery === 'bolos') {
-    openGallery(window.CAKE_PHOTOS, 'Bolos no pote — galeria geral', Number(trigger.dataset.photoIndex || 0), trigger);
-  } else {
-    const product = byId(trigger.dataset.gallery);
-    if (product?.image) openGallery([product.image], product.name, 0, trigger, product);
-  }
+  const product = byId(trigger.dataset.gallery);
+  if (product?.image) openGallery(product, trigger);
 });
-function stepPhoto(step) {
-  galleryIndex = (galleryIndex + step + galleryImages.length) % galleryImages.length;
-  renderPhoto();
+function stepPhoto(container, step) {
+  const opener = container === stage ? galleryOpener : container.querySelector('[data-gallery]');
+  const product = byId(opener.dataset.gallery);
+  const total = photosFor(product).length;
+  photoIndices.set(product.id, (photoIndex(product) + step + total) % total);
+  showPhoto(opener.parentElement, product);
+  if (container === stage) showPhoto(stage, product);
 }
-document.querySelector('#photo-prev').addEventListener('click', () => stepPhoto(-1));
-document.querySelector('#photo-next').addEventListener('click', () => stepPhoto(1));
-document.querySelector('#close-photo').addEventListener('click', () => photoDialog.close());
-photoDialog.addEventListener('keydown', event => {
-  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+for (const root of [grid, photoDialog]) {
+  root.addEventListener('click', event => {
+    const arrow = event.target.closest('[data-step]');
+    if (arrow) stepPhoto(arrow.closest('[data-carousel]'), Number(arrow.dataset.step));
+  });
+  root.addEventListener('keydown', event => {
+    const container = root === photoDialog ? stage : event.target.closest('[data-carousel]');
+    if (!container?.hasAttribute('data-carousel') || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
     event.preventDefault();
-    stepPhoto(event.key === 'ArrowRight' ? 1 : -1);
-  }
-});
+    stepPhoto(container, event.key === 'ArrowRight' ? 1 : -1);
+  });
+  let start;
+  root.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && event.target.closest('[data-carousel]') ? event.touches[0] : null;
+  }, { passive: true });
+  root.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      event.preventDefault();
+      stepPhoto(event.target.closest('[data-carousel]'), dx < 0 ? 1 : -1);
+    }
+  }, { passive: false });
+}
+document.querySelector('#close-photo').addEventListener('click', () => photoDialog.close());
 photoDialog.addEventListener('close', () => {
   document.body.style.overflow = '';
   if (galleryOpener?.isConnected) galleryOpener.focus({ preventScroll: true });
@@ -189,5 +222,4 @@ photoDialog.addEventListener('click', event => {
   const r = photoDialog.getBoundingClientRect();
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) photoDialog.close();
 });
-document.querySelector('#cake-photo-grid').innerHTML = window.CAKE_PHOTOS.map((src, index) => `<button class="cake-photo" data-gallery="bolos" data-photo-index="${index}" aria-label="Ampliar foto ${index + 1} dos bolos no pote"><img src="${src}" alt="Bolos no pote da Panificadora Pequeno Príncipe — foto ${index + 1}" loading="lazy" width="1200" height="1600"><span>Ampliar foto</span></button>`).join('');
 persist(); renderProducts();

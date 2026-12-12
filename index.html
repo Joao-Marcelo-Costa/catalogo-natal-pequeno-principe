@@ -7,9 +7,9 @@
   <meta name="description" content="Um Natal mais doce com a Panificadora Pequeno Príncipe. Conheça nosso catálogo de tortas, mousses, pavês, chocotones e panetones trufados, bolos no pote e outras sobremesas.">
   <title>Natal à mesa | Panificadora Pequeno Príncipe</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=fotos-20">
-  <script src="products.js?v=doces-22" defer></script>
-  <script src="app.js?v=doces-22" defer></script>
+  <link rel="stylesheet" href="style.css?v=galeria-1">
+  <script src="products.js?v=galeria-1" defer></script>
+  <script src="app.js?v=galeria-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogo">Pular para o catálogo</a>
@@ -31,7 +31,6 @@
       <div class="product-grid" id="product-grid"></div>
       <noscript><p>Ative o JavaScript para explorar o catálogo interativo.</p></noscript>
       <p class="catalog-note">Toque nas fotos para ampliar. As imagens marcadas como ilustrativas são referências de apresentação. Para itens sob consulta, confirme o valor com a panificadora.</p>
-      <section id="cake-gallery" class="cake-gallery" aria-labelledby="cake-gallery-title"><p class="eyebrow">FOTOS DA NOSSA PANIFICADORA</p><h2 id="cake-gallery-title">Bolos no pote, em detalhes.</h2><p class="gallery-intro">Uma galeria dos nossos bolos no pote. Consulte os sabores disponíveis em cada tamanho.</p><div id="cake-photo-grid" class="cake-photo-grid"></div></section>
     </section>
     <section class="how wrap" id="como-escolher"><div class="how-heading"><p class="eyebrow">DA NOSSA VITRINE PARA SUA MESA</p><h2>Seu Natal,<br>do seu jeitinho.</h2><span class="how-star" aria-hidden="true">✳</span></div><div class="steps"><article><span aria-hidden="true">♡</span><div><h3>Encontre seu doce favorito</h3><p>Explore as categorias e escolha as sobremesas para a sua celebração.</p></div></article><article><span aria-hidden="true">＋</span><div><h3>Monte sua seleção</h3><p>Adicione seus favoritos e ajuste as quantidades. Sua lista fica salva neste navegador.</p></div></article><article><span aria-hidden="true">✦</span><div><h3>Combine com a panificadora</h3><p>Copie sua lista e entre em contato para confirmar preços, disponibilidade e retirada. A seleção não confirma uma encomenda.</p></div></article></div></section>
     <section class="closing wrap"><span aria-hidden="true">✧</span><p>Que não falte amor. <br><em>Nem um docinho para dividir.</em></p><span aria-hidden="true">✧</span></section>
@@ -40,9 +39,11 @@
   <dialog id="selection-dialog" aria-labelledby="selection-title"><div class="dialog-heading"><div><p class="eyebrow">UM NATAL DO SEU JEITO</p><h2 id="selection-title">Minha seleção</h2></div><button class="icon-button" id="close-selection" aria-label="Fechar seleção">×</button></div><div id="selection-items"></div><div id="selection-summary"></div><p class="order-note">Esta lista não é uma encomenda. Confirme os valores, a disponibilidade e a retirada com a panificadora.</p><button class="button burgundy" id="copy-selection">Copiar minha lista</button><textarea id="copy-fallback" aria-label="Sua lista para copiar" hidden readonly></textarea></dialog>
   <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-caption">
     <div class="dialog-heading"><h2 id="photo-title">Fotos das sobremesas</h2><button class="icon-button" id="close-photo" aria-label="Fechar fotos">×</button></div>
-    <img id="gallery-photo" alt="">
+    <div class="photo-stage">
+      <img id="gallery-photo" alt="">
+      <div id="photo-navigation" hidden></div>
+    </div>
     <p id="photo-caption" hidden></p>
-    <div id="photo-navigation" class="photo-navigation"><button id="photo-prev">Anterior</button><span id="photo-count" aria-live="polite"></span><button id="photo-next">Próxima</button></div>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
