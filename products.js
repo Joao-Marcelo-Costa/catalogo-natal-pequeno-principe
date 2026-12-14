@@ -19,7 +19,7 @@ window.PRODUCTS = [
   { id: 'chocotone-brigadeiro', name: 'Chocotone trufado de brigadeiro', category: 'Chocotones', price: 90, tone: 'chocolate', image: 'photos/chocotone-trufado-brigadeiro.jpg', imagePosition: '50% 18%' },
   { id: 'chocotone-brigadeiro-morango', name: 'Chocotone trufado de brigadeiro com morango', category: 'Chocotones', price: 90, tone: 'berry', image: 'photos/chocotone-brigadeiro-morango-ilustrativa.webp', imagePosition: '50% 60%', source: { credit: 'Tatiane Herder · Pexels', url: 'https://www.pexels.com/photo/panettone-with-melted-chocolate-10530452/' } },
   { id: 'chocotone-ouro-branco', name: 'Chocotone trufado de Ouro Branco', category: 'Chocotones', price: 90, tone: 'chocolate', image: 'photos/chocotone-ouro-branco.jpg', imagePosition: '50% 18%' },
-  { id: 'panetone-prestigio', name: 'Panetone trufado de Prestígio', category: 'Panetones', price: null, tone: 'chocolate', image: 'photos/panetone-prestigio.webp', imagePosition: '50% 34%' },
+  { id: 'panetone-prestigio', name: 'Chocotone trufado de Prestígio', category: 'Chocotones', price: 90, tone: 'chocolate', image: 'photos/panetone-prestigio.webp', imagePosition: '50% 34%' },
   { id: 'bolo-pote-grande', name: 'Bolo no pote grande', category: 'Bolos no pote', price: 110, tone: 'passion', image: 'photos/bolo-no-pote-1.jpg', imagePosition: '50% 63%',
     additionalImages: [
       'photos/bolo-no-pote-2.jpg',

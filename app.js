@@ -22,7 +22,7 @@ const drawings = {
 };
 function artwork(p) {
   if (p.id === 'guirlanda') return '<circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="17"/><path d="M57 29q-28-22-21 4 5 8 21-4zm6 0q28-22 21 4-5 8-21-4zM57 31l-9 19m15-19 10 19"/><circle cx="32" cy="63" r="3"/><circle cx="79" cy="80" r="3"/><circle cx="48" cy="87" r="3"/>';
-  return drawings[p.category === 'Panetones' ? 'Chocotones' : p.category];
+  return drawings[p.category];
 }
 const photoIndices = new Map();
 const photosFor = product => [product.image, ...(product.additionalImages || [])];
