@@ -1,7 +1,7 @@
 // Quando as fotos chegarem, salve-as em photos/ e preencha image com o caminho.
 // Valores null são exibidos como "Preço sob consulta".
 window.PRODUCTS = [
-  { id: 'torta-pistache', name: 'Torta de pistache', category: 'Tortas', price: 80, tone: 'pistachio', image: 'photos/torta-pistache-ilustrativa.webp', imagePosition: '50% 56%', source: { credit: 'Beyza · Pexels', url: 'https://www.pexels.com/photo/a-cheesecake-with-pistachios-candles-and-cup-of-coffee-on-the-table-17165028/' } },
+  { id: 'torta-pistache', name: 'Torta de pistache', category: 'Tortas', price: 80, tone: 'pistachio', image: 'photos/torta-pistache.jpg', imagePosition: '50% 74%' },
   { id: 'torta-limao', name: 'Torta de limão', category: 'Tortas', price: 80, tone: 'lemon', image: 'photos/torta-limao.webp', fit: 'contain' },
   { id: 'torta-maracuja', name: 'Torta de maracujá', category: 'Tortas', price: 80, tone: 'passion', image: 'photos/torta-maracuja-ilustrativa.webp', imagePosition: '50% 51%', source: { credit: 'Silvana Mool · Unsplash', url: 'https://unsplash.com/photos/a-delicious-passion-fruit-cake-is-beautifully-decorated-FSJQJ8pyChs' } },
   { id: 'torta-morango', name: 'Torta de morango', category: 'Tortas', price: 80, tone: 'berry', image: 'photos/torta-morango.jpg', imagePosition: '50% 50%' },
