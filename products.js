@@ -28,5 +28,5 @@ window.PRODUCTS = [
       'photos/bolo-no-pote-5.jpg'
     ]
   },
-  { id: 'bolo-pote-pequeno', name: 'Bolo no pote pequeno', category: 'Bolos no pote', price: 35, tone: 'berry', image: 'photos/bolo-pote-pequeno.jpg', imagePosition: '50% 58%' }
+  { id: 'bolo-pote-pequeno', name: 'Bolo no pote pequeno', category: 'Bolos no pote', servings: '4 a 5', price: 35, tone: 'berry', image: 'photos/bolo-pote-pequeno.jpg', imagePosition: '50% 58%' }
 ];

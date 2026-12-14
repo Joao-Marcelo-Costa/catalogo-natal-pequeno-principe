@@ -57,7 +57,7 @@ function renderProducts() {
   document.querySelector('[data-category="Todos"] span').textContent = products.length;
   const filtered = products.filter(p => category === 'Todos' || p.category === category);
   document.querySelector('#result-count').textContent = filtered.length === 1 ? '1 sobremesa' : `${filtered.length} sobremesas`;
-  grid.innerHTML = filtered.map(p => `<article class="product-card">${renderProductImage(p)}<div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.detail ? `<p class="product-detail">${p.detail}</p>` : ''}${p.servings ? `<p class="product-detail">Serve de ${p.servings} pessoas</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
+  grid.innerHTML = filtered.map(p => `<article class="product-card">${renderProductImage(p)}<div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.servings ? `<p class="product-detail">Serve de ${p.servings} pessoas</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
 }
 function notify(message) {
   const toast = document.querySelector('#toast');
