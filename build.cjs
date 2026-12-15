@@ -48,7 +48,7 @@ function card(p) {
 }
 
 function metadata() {
-  const org = { '@type': 'Organization', '@id': base + '#panificadora', name: brand, url: base };
+  const org = { '@type': 'Organization', '@id': base + '#panificadora', name: brand, url: base, telephone: '+5517981267653' };
   const list = {
     '@type': 'ItemList', '@id': base + '#catalogo', name: 'Sobremesas de Natal 2026',
     numberOfItems: products.length,
