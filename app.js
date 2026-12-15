@@ -12,18 +12,6 @@ let category = 'Todos';
 let toastTimer;
 const grid = document.querySelector('#product-grid');
 const dialog = document.querySelector('#selection-dialog');
-const drawings = {
-  'Chocotones': '<path d="M30 53c-18-27 0-43 17-37 7-14 27-14 33 0 19-5 33 13 10 37M30 53h60l-5 43H35zM30 53q30 12 60 0M42 62l3 27m14-24v25m16-28-3 27"/><circle cx="43" cy="35" r="2"/><circle cx="62" cy="26" r="2"/><circle cx="77" cy="38" r="2"/>',
-  'Bolos no pote': '<path d="M28 35h64l-7 62H35zM28 35q32-14 64 0M28 35q32 14 64 0M31 53q29 12 58 0M33 71q27 12 54 0M35 89q25 12 50 0M45 27q-3-18 11-13 10 2 5 14M53 14l2-7"/>',
-  'Tortas': '<path d="M18 70h84M25 65V45q35-18 70 0v20M25 45q35 18 70 0M25 55q35 18 70 0M48 37q-4-17 9-12 9 2 4 13M69 37q-3-17 9-12 8 2 4 13M55 25l-2-6m25 6 3-6M55 71v12l-15 7h40l-15-7V71"/>',
-  'Mousses': '<path d="M28 44q0 38 32 38t32-38zM28 44q32 15 64 0M40 40q-12-12 7-15 2-14 16-9 12-2 12 10 17 4 8 14M60 82v12M45 95h30"/>',
-  'Pavês': '<path d="M20 43h80l-8 42H28zM25 56q35 11 70 0M27 70q33 11 66 0M20 43q40 15 80 0-40-20-80 0zM35 36l50 11M43 32l49 11M51 30l47 10M31 40l46-10M37 44l49-11M47 47l46-9"/>',
-  'Outros doces': '<path d="M16 83h88M25 77l8-39q27-15 54 0l8 39M33 38q27 14 54 0M25 77q35 15 70 0M40 47l-5 28m18-25-2 29m16-29 2 29m11-32 5 28M50 35q10-8 20 0M58 29l2-8 3 8"/>'
-};
-function artwork(p) {
-  if (p.id === 'guirlanda') return '<circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="17"/><path d="M57 29q-28-22-21 4 5 8 21-4zm6 0q28-22 21 4-5 8-21-4zM57 31l-9 19m15-19 10 19"/><circle cx="32" cy="63" r="3"/><circle cx="79" cy="80" r="3"/><circle cx="48" cy="87" r="3"/>';
-  return drawings[p.category];
-}
 const photoIndices = new Map();
 const photosFor = product => [product.image, ...(product.additionalImages || [])];
 const photoIndex = product => photoIndices.get(product.id) || 0;
@@ -37,28 +25,42 @@ function photoControls(product) {
   return `${arrow(-1, 'Foto anterior')}${arrow(1, 'Próxima foto')}
     <span class="slide-count" aria-live="polite" aria-atomic="true">${photoIndex(product) + 1} de ${count}</span>`;
 }
-function renderProductImage(p) {
-  if (!p.image) {
-    return `<div class="product-image ${p.tone}">
-      <svg viewBox="0 0 120 120" aria-hidden="true">${artwork(p)}</svg>
-      <span class="photo-note">Foto em breve</span>
-    </div>`;
-  }
-  const controls = photoControls(p);
-  return `<div class="product-image has-photo ${p.tone}" ${controls ? 'data-carousel' : ''}>
-    <button class="photo-open${p.fit === 'contain' ? ' full-product' : ''}" data-gallery="${p.id}" aria-label="Ampliar foto${p.source ? ' ilustrativa' : ''} de ${p.name}">
-      <img src="${photosFor(p)[photoIndex(p)]}" alt="${p.name}" loading="lazy" style="object-position:${p.imagePosition || '50% 50%'}">
-      <span aria-hidden="true">${p.source ? 'Foto ilustrativa' : 'Ampliar foto'}</span>
-    </button>
-    ${controls}
-  </div>`;
+// Os cartões já estão no HTML. Os filtros apenas alternam a visibilidade.
+const cards = [...grid.querySelectorAll('.product-card')];
+for (const container of grid.querySelectorAll('[data-carousel]')) {
+  const product = byId(container.closest('article').id);
+  container.insertAdjacentHTML('beforeend', photoControls(product));
 }
 function renderProducts() {
-  document.querySelector('[data-category="Todos"] span').textContent = products.length;
-  const filtered = products.filter(p => category === 'Todos' || p.category === category);
-  document.querySelector('#result-count').textContent = filtered.length === 1 ? '1 sobremesa' : `${filtered.length} sobremesas`;
-  grid.innerHTML = filtered.map(p => `<article class="product-card">${renderProductImage(p)}<div class="product-info"><p class="product-category">${p.category}</p><h3>${p.name}</h3>${p.servings ? `<p class="product-detail">Serve de ${p.servings} pessoas</p>` : ''}<div class="product-bottom"><p class="price${p.price === null ? ' consult' : ''}">${p.price === null ? 'Preço sob consulta' : `<small>R$</small> ${p.price.toFixed(2).replace('.', ',')}`}</p><button class="add-button${selection[p.id] ? ' added' : ''}" data-add="${p.id}" aria-label="Adicionar ${p.name} à seleção">${selection[p.id] || '+'}</button></div></div></article>`).join('');
+  let count = 0;
+  for (const card of cards) {
+    const p = byId(card.id);
+    card.hidden = category !== 'Todos' && p.category !== category;
+    if (!card.hidden) count++;
+    const button = card.querySelector('[data-add]');
+    const qty = selection[p.id] || 0;
+    button.classList.toggle('added', qty > 0);
+    button.textContent = qty || '+';
+    button.setAttribute('aria-label', 'Adicionar ' + p.name + ' à seleção' + (qty ? '. Quantidade atual ' + qty : ''));
+  }
+  document.querySelector('#result-count').textContent = count === 1 ? '1 sobremesa' : count + ' sobremesas';
 }
+function showCategory(value) {
+  category = value;
+  for (const button of document.querySelectorAll('[data-category]')) {
+    const active = button.dataset.category === category;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+  renderProducts();
+}
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.product-card[hidden]')) {
+    showCategory('Todos');
+    target.scrollIntoView();
+  }
+});
 function notify(message) {
   const toast = document.querySelector('#toast');
   toast.textContent = message;
@@ -68,7 +70,9 @@ function notify(message) {
 }
 function persist() {
   try { localStorage.setItem('pp-natal-selection', JSON.stringify(selection)); } catch {}
-  document.querySelector('#selection-count').textContent = Object.values(selection).reduce((a,b) => a+b, 0);
+  const count = Object.values(selection).reduce((a,b) => a+b, 0);
+  document.querySelector('#selection-count').textContent = count;
+  document.querySelector('#open-selection').setAttribute('aria-label', 'Minha seleção, ' + count + (count === 1 ? ' item' : ' itens'));
   document.querySelector('#copy-fallback').hidden = true;
 }
 function updateQuantity(id, amount) {
@@ -98,9 +102,7 @@ function renderSelection() {
   document.querySelector('#copy-selection').disabled = !entries.length;
 }
 document.querySelectorAll('[data-category]').forEach(button => button.addEventListener('click', () => {
-  category = button.dataset.category;
-  document.querySelectorAll('[data-category]').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
-  renderProducts();
+  showCategory(button.dataset.category);
 }));
 grid.addEventListener('click', event => {
   const button = event.target.closest('[data-add]');
@@ -109,7 +111,7 @@ grid.addEventListener('click', event => {
   const before = selection[id] || 0;
   updateQuantity(id, 1);
   grid.querySelector(`[data-add="${id}"]`)?.focus({ preventScroll: true });
-  if ((selection[id] || 0) > before) notify(`${byId(id).name} adicionada à seleção`);
+  if ((selection[id] || 0) > before) notify(`Na sua seleção · ${byId(id).name} × ${selection[id]}`);
 });
 document.querySelector('#open-selection').addEventListener('click', () => { renderSelection(); dialog.showModal(); document.body.style.overflow = 'hidden'; });
 document.querySelector('#close-selection').addEventListener('click', () => dialog.close());
@@ -143,6 +145,7 @@ function showPhoto(container, product) {
   const index = photoIndex(product);
   const photo = container.querySelector('img');
   photo.src = photos[index];
+  if (container !== stage) container.querySelector('[data-gallery]').href = photos[index];
   photo.alt = photos.length > 1 ? `${product.name} — foto ${index + 1}` : product.name;
   const count = container.querySelector('.slide-count');
   if (count) count.textContent = `${index + 1} de ${photos.length}`;
@@ -174,7 +177,9 @@ function openGallery(product, opener) {
 }
 grid.addEventListener('click', event => {
   const trigger = event.target.closest('[data-gallery]');
-  if (!trigger) return;
+  if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (event.defaultPrevented) return;
+  event.preventDefault();
   const product = byId(trigger.dataset.gallery);
   if (product?.image) openGallery(product, trigger);
 });

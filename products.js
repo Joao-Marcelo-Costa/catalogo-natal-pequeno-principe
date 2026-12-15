@@ -1,4 +1,4 @@
-// Quando as fotos chegarem, salve-as em photos/ e preencha image com o caminho.
+// Depois de alterar o catálogo, execute node build.cjs para atualizar o HTML e o mapa do site.
 // Valores null são exibidos como "Preço sob consulta".
 window.PRODUCTS = [
   { id: 'torta-pistache', name: 'Torta de pistache com morango', category: 'Tortas', price: 80, tone: 'pistachio', image: 'photos/torta-pistache.jpg', imagePosition: '50% 74%' },
