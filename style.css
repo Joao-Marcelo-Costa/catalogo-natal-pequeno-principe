@@ -47,6 +47,12 @@
 @media(max-width:620px){.product-image .photo-open:not(.full-product) span{left:7px;bottom:7px;padding:5px 8px}}
 
 .product-card[hidden]{display:none}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;margin-top:27px}
+.hero-actions .light{margin-top:0}
+.download-catalog{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--paper);font-size:15px;font-weight:600;text-underline-offset:4px}
+.download-catalog:hover,.download-catalog:focus-visible{text-decoration:underline}
+.download-catalog svg{width:20px;height:20px;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+@media(max-width:620px){.hero-actions{justify-content:center;margin-top:20px}.hero-note{margin-top:10px}}
 .product-card:target{outline:2px solid var(--wine);outline-offset:3px}
 .product-info h3{overflow-wrap:anywhere}
 .product-detail{font-size:14px;line-height:1.45}
